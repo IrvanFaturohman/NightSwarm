@@ -58,7 +58,7 @@ Proyek mata kuliah Kecerdasan Buatan Generatif untuk Game. Semua aset dibuat den
 • Engine: Unity 6 (URP 2D)
 
 Source code, aset mentah AI & Prompt Log Book: https://github.com/IrvanFaturohman/NightSwarm
-Seri video tutorial (YouTube): [ISI LINK PLAYLIST]
+Seri video tutorial (YouTube): https://www.youtube.com/playlist?list=PLDdaimlRhJBA
 
 Kelompok Night Swarm:
 Irvan Faturohman · Yoas Nevil Sandy Samudra · Daffa Al Qomaro

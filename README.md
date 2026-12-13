@@ -6,8 +6,8 @@ bantuan Generative AI, lalu dikurasi dan diintegrasikan di Unity 6.
 
 ![Key art](Docs/img/shot_menu.png)
 
-**Main di browser:** https://irvanfaturohman.github.io/NightSwarm/ ·
-**Playlist YouTube:** _(diisi setelah video diunggah)_
+**Main di browser:** https://irvanfaturohman.github.io/NightSwarm/ · **itch.io:** https://irvantesting.itch.io/night-swarm ·
+**Playlist YouTube:** https://www.youtube.com/playlist?list=PLDdaimlRhJBA
 
 | ![Kemah](Upload/itch/screenshots/01_kemah_dialog.png) | ![Kawanan](Upload/itch/screenshots/02_kawanan_kelelawar.png) | ![Bos](Upload/itch/screenshots/04_lompatan_bos.png) |
 |---|---|---|

@@ -1,10 +1,10 @@
 {
-  "playlist": "",
-  "ep1": "",
-  "ep2": "",
-  "ep3": "",
-  "ep4": "",
-  "itch": "",
+  "playlist": "https://www.youtube.com/playlist?list=PLDdaimlRhJBA",
+  "ep1": "https://youtu.be/mDSxWB5aoCw",
+  "ep2": "https://youtu.be/DNaFWsM88Pc",
+  "ep3": "https://youtu.be/9N-U03YLU6Y",
+  "ep4": "https://youtu.be/lkHbDyGtR38",
+  "itch": "https://irvantesting.itch.io/night-swarm",
   "github": "https://github.com/IrvanFaturohman/NightSwarm",
   "web": "https://irvanfaturohman.github.io/NightSwarm/",
   "release": "https://github.com/IrvanFaturohman/NightSwarm/releases/tag/v1.0"
