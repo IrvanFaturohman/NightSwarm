@@ -1,0 +1,45 @@
+{
+  "start": "greet",
+  "nodes": [
+    { "id": "greet", "speaker": "Nenek Wira", "text": "Hm? Ksatria muda, sendirian, di malam bulan merah. Entah kau ini berani... atau tersesat.", "next": "", "effect": "",
+      "choices": [
+        { "text": "Aku Brann. Desaku di balik hutan ini butuh perlindungan.", "next": "why", "effect": "" },
+        { "text": "Bulan merah? Apa yang terjadi dengan hutan ini?", "next": "lore", "effect": "" },
+        { "text": "Tak ada waktu, Nek. Tunjukkan saja jalannya.", "next": "hasty", "effect": "" }
+      ] },
+    { "id": "lore", "speaker": "Nenek Wira", "text": "Tiap bulan merah terbit, Hutan Kelam memuntahkan monsternya: slime, kelelawar, dan tulang-belulang yang lupa caranya mati.", "next": "lore2", "effect": "", "choices": [] },
+    { "id": "lore2", "speaker": "Nenek Wira", "text": "Di jantung hutan bersemayam Raja Slime. Ia menelan apa saja yang masih tertinggal saat fajar tak kunjung datang.", "next": "why", "effect": "", "choices": [] },
+    { "id": "hasty", "speaker": "Nenek Wira", "text": "Ho, terburu-buru. Hutan ini sudah menelan banyak ksatria yang terburu-buru. Dengarkan nenek sebentar saja.", "next": "tips", "effect": "", "choices": [] },
+    { "id": "why", "speaker": "Nenek Wira", "text": "Kalau begitu dengar baik-baik: kau tidak harus menang. Cukup bertahan sampai fajar menyingsing.", "next": "tips", "effect": "", "choices": [] },
+    { "id": "tips", "speaker": "Nenek Wira", "text": "Senjatamu akan menyerang sendiri. Tugasmu: terus bergerak, dan pungut kristal biru yang mereka jatuhkan untuk jadi lebih kuat.", "next": "tips2", "effect": "", "choices": [] },
+    { "id": "tips2", "speaker": "Nenek Wira", "text": "Tekan Spasi untuk menghindar secepat angin. Dan kalau Raja Slime melompat... jangan berdiri di lingkaran merahnya.", "next": "bless", "effect": "", "choices": [] },
+    { "id": "bless", "speaker": "Nenek Wira", "text": "Api unggun ini masih menyimpan sedikit berkah. Pilih satu, lalu bawa ke dalam gelap.", "next": "", "effect": "",
+      "choices": [
+        { "text": "Akar Tua: tubuh lebih kuat (+30 HP)", "next": "bless_heart", "effect": "bless_heart" },
+        { "text": "Bara Api: serangan lebih tajam (+15% damage)", "next": "bless_might", "effect": "bless_might" },
+        { "text": "Kristal Bulan: tarik kristal XP dari jauh (+50%)", "next": "bless_magnet", "effect": "bless_magnet" }
+      ] },
+    { "id": "bless_heart", "speaker": "Nenek Wira", "text": "Akar pohon ini sudah berdiri seribu malam. Semoga tubuhmu sekuat dia.", "next": "ready", "effect": "", "choices": [] },
+    { "id": "bless_might", "speaker": "Nenek Wira", "text": "Bara ini membakar segala yang lahir dari gelap. Jangan biarkan padam di tanganmu.", "next": "ready", "effect": "", "choices": [] },
+    { "id": "bless_magnet", "speaker": "Nenek Wira", "text": "Kristal bulan akan memanggil serpihan cahaya kepadamu. Pilihan yang cerdik, anak muda.", "next": "ready", "effect": "", "choices": [] },
+    { "id": "ready", "speaker": "Nenek Wira", "text": "Jadi... kau siap masuk ke hutan?", "next": "", "effect": "",
+      "choices": [
+        { "text": "Aku siap. Sampai jumpa saat fajar, Nek.", "next": "farewell", "effect": "start_night" },
+        { "text": "Sebentar. Ceritakan lagi soal Raja Slime.", "next": "king", "effect": "" }
+      ] },
+    { "id": "king", "speaker": "Nenek Wira", "text": "Dulu ia cuma slime kecil yang menjilat cahaya bulan merah. Kini mahkotanya ditempa dari pedang ksatria yang gagal pulang.", "next": "ready", "effect": "", "choices": [] },
+    { "id": "farewell", "speaker": "Brann", "text": "Aku pasti kembali. Jaga api ini tetap menyala, Nek.", "next": "", "effect": "", "choices": [] }
+  ],
+  "barks": [
+    { "id": "night_start", "speaker": "Nenek Wira", "text": "Terus bergerak, Nak! Fajar datang lima menit lagi." },
+    { "id": "boss_spawn", "speaker": "Raja Slime", "text": "GLORP! Ksatria kecil... mahkotaku butuh satu pedang lagi!" },
+    { "id": "boss_half", "speaker": "Raja Slime", "text": "Lendirku... MENGUAP?! Tidak mungkin!" },
+    { "id": "boss_death", "speaker": "Raja Slime", "text": "Bulan... merah... akan... kembali..." }
+  ],
+  "epilogues": [
+    { "id": "win_boss", "speaker": "Nenek Wira", "text": "Kau menjatuhkan Raja Slime sebelum fajar! Desamu bisa tidur nyenyak... tapi bulan merah selalu kembali." },
+    { "id": "win_dawn", "speaker": "Nenek Wira", "text": "Fajar! Kau bertahan, Nak. Raja Slime mundur ke sarangnya. Malam berikutnya, kita habisi dia." },
+    { "id": "lose_early", "speaker": "Nenek Wira", "text": "Hutan menelanmu terlalu cepat. Bangkitlah, api unggun ini masih menyala untukmu." },
+    { "id": "lose_boss", "speaker": "Nenek Wira", "text": "Raja Slime memang bukan lawan sembarangan. Ingat lingkaran merahnya, dan menghindarlah tepat waktu." }
+  ]
+}

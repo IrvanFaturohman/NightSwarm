@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>AI Prompt Log Book — Night Swarm</title>
+<style>
+  @page { size: A4; margin: 15mm 15mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1d1626; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 2mm; color: #2E1A47; letter-spacing: .3px; }
+  h2 { font-size: 11.5pt; margin: 5mm 0 2mm; color: #2E1A47; border-bottom: 1.5px solid #E94F37; padding-bottom: 1mm; break-after: avoid; }
+  h3 { font-size: 10pt; margin: 3mm 0 1.5mm; color: #1F4D3A; break-after: avoid; }
+  p { margin: 0 0 2mm; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; font-size: 9pt; background: #f4f0f8; padding: 3mm 4mm; border-radius: 2mm; margin-bottom: 2mm; }
+  .meta b { color: #2E1A47; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; font-size: 8.6pt; break-inside: auto; }
+  th { background: #2E1A47; color: #fff; text-align: left; padding: 1.4mm 2mm; font-weight: 600; }
+  td { border-bottom: 1px solid #ddd3e6; padding: 1.3mm 2mm; vertical-align: top; }
+  tr { break-inside: avoid; }
+  code, .mono { font-family: Menlo, Consolas, monospace; font-size: 7.9pt; }
+  .prompt { font-family: Menlo, Consolas, monospace; font-size: 7.6pt; background: #f7f5f2; border-left: 3px solid #1F4D3A; padding: 1.6mm 2.4mm; margin: 1mm 0 2mm; white-space: pre-wrap; }
+  .bad { border-left-color: #E94F37; }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .tag { display: inline-block; font-size: 7.4pt; font-weight: 700; padding: .3mm 1.6mm; border-radius: 1mm; color: #fff; }
+  .t-init { background: #E94F37; } .t-final { background: #1F4D3A; }
+  figure { margin: 1mm 0 3mm; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #ddd; }
+  figcaption { font-size: 7.8pt; color: #5b5266; margin-top: .8mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .note { background: #fff6e5; border: 1px solid #f2c14e; padding: 2mm 3mm; border-radius: 1.5mm; font-size: 8.6pt; }
+  ul { margin: 0 0 2mm 4.5mm; padding: 0; } li { margin-bottom: .6mm; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>AI Prompt Log Book — <span style="color:#E94F37">Night Swarm</span>: Malam Pertama</h1>
+<div class="meta">
+  <div><b>Mata kuliah:</b> Kecerdasan Buatan Generatif untuk Game — Project Video Tutorial Series</div>
+  <div><b>Tanggal log:</b> 13 Desember 2026 (Minggu 14)</div>
+  <div><b>Anggota:</b> Irvan Faturohman (5224600093) · Yoas Nevil Sandy Samudra (5224600094) · Daffa Al Qomaro (5224600107)</div>
+  <div><b>Engine:</b> Unity 6000.3.9f1, URP 2D · build WebGL &amp; macOS</div>
+  <div><b>Game:</b> vertical slice survivors-like 2D — 1 kemah (dialog bercabang) + 1 malam 5 menit + bos Raja Slime</div>
+  <div><b>Cakupan GenAI:</b> <b>4 dari 4</b> bagian (Visual, Narasi, Audio, Code &amp; Shader)</div>
+</div>
+
+<h2>1. Daftar Tools AI yang Dipakai</h2>
+<table>
+  <tr><th style="width:15%">Bagian</th><th style="width:25%">Tool / Model</th><th>Dipakai untuk</th><th style="width:22%">Output di game</th></tr>
+  <tr><td><b>a) Visual</b></td><td>Figma AI <code>generate_image</code> — gpt-image-2.5-flare</td><td>13 generasi: 1 prompt awal (ditolak) + 12 prompt final: karakter, NPC, 3 musuh, bos, tile tanah, 6 prop, 9 ikon, 4 efek, key art menu</td><td>17 sprite + 9 ikon + tile + key art (<code>Resources/Art</code>)</td></tr>
+  <tr><td><b>b) Narasi</b></td><td>Claude Code — Claude Opus 5.5</td><td>Lore Hutan Kelam, dialog bercabang Nenek Wira (3 pilihan → berkah yang mengubah stat), bark bos, 4 epilog sesuai hasil run</td><td><code>Dialog/nenek_wira.json</code> (14 node, 4 bark, 4 epilog)</td></tr>
+  <tr><td rowspan="3"><b>c) Audio</b></td><td>ElevenLabs Voice Design + TTS <code>eleven_multilingual_v2</code></td><td>2 suara custom (Nenek Wira, Raja Slime) + suara "Fajar" untuk Brann; 22 voice line Bahasa Indonesia; QC dengan Speech-to-Text <code>scribe_v1</code></td><td><code>Audio/Voice/*.wav</code></td></tr>
+  <tr><td>ElevenLabs Sound Effects &amp; Music</td><td>SFX panah, petir, raungan bos; musik kemah, malam, bos, jingle fajar</td><td><code>Audio/SFX</code>, <code>Audio/Music</code></td></tr>
+  <tr><td>AudioGen Medium &amp; AudioLDM 2 (praktikum audio, Colab T4)</td><td>15 SFX combat (swing, hit, parry, dash, critical) + ambience hutan — dipakai ulang</td><td><code>NS_SFX_*_0x.wav</code>, <code>NS_AMB_*</code></td></tr>
+  <tr><td><b>d) Code &amp; Shader</b></td><td>Claude Code — Claude Opus 5.5 (+ Unity CLI / Pipeline untuk menjalankan Editor)</td><td>23 skrip C# (±3.400 baris), 2 shader HLSL URP 2D, editor tool import &amp; build, pipeline Python (kurasi gambar, audio, loop musik), smoke test otomatis</td><td><code>Assets/Scripts</code>, <code>Assets/Shaders</code>, <code>Tools/</code></td></tr>
+</table>
+<p style="font-size:8.4pt">Tanpa AI (sengaja): SFX UI chiptune (pickup/level-up/klik) disintesis dengan Python karena nada murni pendek lebih presisi dibuat manual; font Press Start 2P &amp; VT323 (SIL OFL).</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5mm;margin-top:2mm">
+<figure style="margin:0"><img src="img/shot_menu.png"><figcaption>Menu — key art Figma AI</figcaption></figure>
+<figure style="margin:0"><img src="img/shot_dialog.png"><figcaption>Kemah — dialog Claude + suara ElevenLabs</figcaption></figure>
+<figure style="margin:0"><img src="img/shot_night.png"><figcaption>Malam — sprite, shader &amp; SFX AI</figcaption></figure>
+</div>
+<h2>2. Initial Prompt vs Final Refined Prompt</h2>
+
+<h3>2.1 Visual — sprite karakter</h3>
+<figure style="width:82%;margin-left:auto;margin-right:auto"><img src="img/fig_knight.png"><figcaption>Kiri: hasil prompt awal (sheet ±25 pose, label teks, background putih). Tengah: hasil prompt final (1 pose, palet GDD, background magenta). Kanan: setelah pipeline kurasi → sprite 26×40 px di game.</figcaption></figure>
+<div class="cmp">
+  <div><span class="tag t-init">INITIAL</span><div class="prompt bad">pixel art knight character for a game</div>
+  <p style="font-size:8.4pt">Masalah: pose antar-frame tidak konsisten, ada teks/label, warna di luar palet, background putih sulit dipisah.</p></div>
+  <div><span class="tag t-final">FINAL (template)</span><div class="prompt">[subjek + ciri] + "16-bit pixel art, chunky visible pixels, clean 1-pixel dark outline" + "limited palette: #2E1A47, #1F4D3A, #E94F37" + [pose, facing right, 3/4 top-down] + "Exactly one character, ~60% of canvas. No text, no labels, no extra poses, no shadow, no ground" + "flat solid magenta background (#FF00FF)"</div></div>
+</div>
+<p>Template yang sama dipakai ulang untuk 11 aset lain sehingga gaya konsisten; daftar prompt lengkap di <code>Docs/prompts/visual_prompts.md</code>.</p>
+
+<h3>2.2 Narasi — dialog NPC</h3>
+<div class="cmp">
+  <div><span class="tag t-init">INITIAL</span><div class="prompt bad">Buatkan dialog NPC nenek penyihir untuk game survival malam hari.</div>
+  <p style="font-size:8.4pt">Hasil: paragraf 300+ karakter, quest "3 kristal + altar di gunung" yang tidak ada di game (overscoping), tanpa pilihan, tanpa tutorial.</p></div>
+  <div><span class="tag t-final">FINAL</span><div class="prompt">Peran + konteks GDD + tone "imut-seram". Syarat: maks 140 karakter/baris; node awal 3 pilihan yang bertemu lagi; tutorial terselip (XP, Spasi=dash, lingkaran merah bos); node berkah bless_heart / bless_might / bless_magnet; bark ≤70 karakter; 4 epilog; JANGAN menambah quest/lokasi; output JSON persis skema {start, nodes[], barks[], epilogues[]}.</div></div>
+</div>
+<p>Hasil final langsung di-<i>parse</i> <code>JsonUtility</code> tanpa diketik ulang, dan setiap <code>id</code> node sekaligus jadi nama file voice line.</p>
+
+<h3>2.3 Audio — voice, SFX, musik (ElevenLabs)</h3>
+<table>
+  <tr><th style="width:17%">Aset</th><th>Initial → Final</th><th style="width:28%">Kurasi manual</th></tr>
+  <tr><td>Suara Nenek Wira</td><td><span class="mono">"old woman voice"</span> (asumsi awal, suara stok berlogat Amerika) → Voice Design: <span class="mono">"elderly Indonesian grandmother in her seventies, wise forest witch… warm, slightly raspy and breathy, slow gentle pacing… natural Indonesian accent"</span></td><td>3 preview dianalisis pitch (F0 216–262 Hz); dipilih F0 terendah &amp; jitter tertinggi (paling "serak")</td></tr>
+  <tr><td>Suara Raja Slime</td><td>Voice Design: <span class="mono">"huge comedic slime monster king, very deep, wet, gurgling and bubbly… cartoon villain talking through thick jelly"</span></td><td>ffmpeg: pitch −2 semiton, gema gua, kompresor</td></tr>
+  <tr><td>SFX petir</td><td><span class="mono">"A sharp magical lightning bolt striking the ground: bright electric crackle and zap followed by a short punchy thunder crack. No music, no voice."</span> (durasi 1,3 s, prompt_influence 0,6)</td><td>buang hening di awal agar onset instan, loudnorm −14 LUFS</td></tr>
+  <tr><td>Musik malam</td><td><span class="mono">"Fast-paced dark fantasy chiptune battle loop… 140 BPM, 16-bit synth bass, square-wave lead… seamless loop, instrumental"</span></td><td>AI tidak benar-benar loop → crossfade ekor-ke-awal 2,5 s (<code>make_loop.py</code>)</td></tr>
+</table>
+
+<h3>2.4 Code &amp; Shader</h3>
+<div class="cmp">
+  <div><span class="tag t-init">INITIAL</span><div class="prompt bad">Buatkan game survivors-like di Unity.</div>
+  <p style="font-size:8.4pt">Terlalu luas: AI menebak fitur (meta-shop, 3 karakter, save) di luar target 3–5 menit.</p></div>
+  <div><span class="tag t-final">FINAL</span><div class="prompt">Vertical slice dari GDD v0.1: 1 karakter (Brann), 4 senjata (Pedang/Panah/Petir/Aura Duri), 5 pasif, 3 musuh + Raja Slime di 3:00, fajar 5:00; tanpa Physics2D (spatial hash grid), object pooling, angka balancing terpusat di GameData.cs, UI dibangun lewat kode, satu MonoBehaviour per file (aman untuk build player).</div></div>
+</div>
+<p><b>Shader:</b> prompt <span class="mono">"URP 2D unlit sprite shader dengan _Flash (kilat putih saat kena hit lewat MaterialPropertyBlock), _Brightness, dan rim/outline 1 texel dari alpha tetangga"</span> → <code>SpriteFlash.shader</code>; dipakai agar musuh tetap terbaca di arena gelap.</p>
+
+<h2>3. Log Troubleshooting — saat AI gagal &amp; cara memperbaikinya</h2>
+<figure style="width:78%;margin-left:auto;margin-right:auto"><img src="img/fig_chroma.png"><figcaption>Chroma key: mentah dari AI → v1 (hapus semua piksel "magenta-ish") ikut melubangi jamur ungu → v2 (flood-fill dari tepi gambar) bersih.</figcaption></figure>
+<table>
+  <tr><th style="width:26%">Masalah</th><th style="width:30%">Penyebab</th><th>Solusi</th></tr>
+  <tr><td>AI tidak bisa membuat frame animasi konsisten</td><td>Model gambar tidak menjaga identitas antar-pose</td><td>Minta 1 pose saja; animasi prosedural di kode (bob, squash-stretch, tilt, kilat hit)</td></tr>
+  <tr><td>Tile "seamless" tetap punya garis sambungan</td><td>Model tidak menjamin tepi kiri=kanan</td><td>Offset 50% + blend silang manual, digelapkan 18% agar karakter lebih terbaca</td></tr>
+  <tr><td>Smoke test: 5 menit hanya 14 kill</td><td>Pedang menebas ke <i>arah gerak</i>; saat mundur, tebasan mengenai udara</td><td>Pedang mengarah ke musuh terdekat dalam jangkauan; hasil tes ulang: 741 kill, menang di 4:19</td></tr>
+  <tr><td>Run terlalu sulit (mati di 0:40)</td><td>Laju spawn 1,3+0,032t ≈ 3× angka GDD menit 1</td><td>0,8+0,022t; HP bos 1.300→950, damage sentuh bos 20→12</td></tr>
+  <tr><td>Cahaya 2D "mencuci" suasana malam</td><td>Radius obor 7,5 + api 8 saling tumpuk</td><td>Global 0,42 / kemah 0,24, obor 5,5, api 6,5</td></tr>
+  <tr><td>Kotak dialog jadi cokelat</td><td>Efek <code>Outline</code> emas tembus panel alpha 0,95</td><td>Panel alpha 1</td></tr>
+  <tr><td>API ElevenLabs 404 "voice not found" padahal ada</td><td>Env var <code>ELEVENLABS_API_KEY</code> milik akun lain terbaca lebih dulu</td><td>Skrip mengutamakan file key lokal; key tidak pernah di-commit</td></tr>
+  <tr><td>File musik 46–69 MB</td><td>Filter <code>loudnorm</code> ffmpeg mengubah sample rate ke 192 kHz</td><td>Paksa <code>-ar 44100</code>; ukuran turun ±4×</td></tr>
+  <tr><td>Kode AI memakai <code>??</code> pada komponen Unity</td><td>Objek Unity "fake null" tidak aman untuk <code>??</code></td><td>Diganti cek <code>== null</code> eksplisit saat review</td></tr>
+</table>
+
+<h2>4. Refleksi Penggunaan AI</h2>
+<div class="two">
+<div>
+<h3>Yang berhasil</h3>
+<ul>
+  <li><b>Template prompt</b> (subjek + gaya + palet hex + komposisi + larangan + background chroma) membuat 12 aset bergaya konsisten dalam ±15 menit.</li>
+  <li><b>Output terstruktur</b> (JSON dialog) memangkas kerja input data; satu <code>id</code> menghubungkan teks, logika, dan voice line.</li>
+  <li><b>Tes otomatis</b> (autopilot + Unity CLI) menemukan bug desain yang tidak terlihat dari membaca kode.</li>
+  <li><b>QC AI-ke-AI</b>: hasil TTS diperiksa ulang dengan Speech-to-Text (bahasa terdeteksi "ind", teks cocok).</li>
+</ul>
+<h3>Limitasi teknis model</h3>
+<ul>
+  <li>Gambar 1024 px "bergaya" pixel art, bukan pixel art asli: grid tidak rata, perlu downscale + threshold.</li>
+  <li>Tidak ada konsistensi karakter lintas gambar/pose; sprite sheet tidak bisa dipakai.</li>
+  <li>Musik AI tidak loop; voice sering melewatkan interjeksi pendek ("Hm?").</li>
+  <li>LLM bisa "overscope" (menambah quest) jika batasan tidak ditulis eksplisit.</li>
+</ul>
+</div>
+<div>
+<h3>Hak cipta &amp; etika</h3>
+<ul>
+  <li>Tidak ada prompt yang menyebut judul game, studio, atau seniman tertentu; nama, karakter, dan dunia orisinal dari GDD kelompok.</li>
+  <li>Suara dibuat dengan <b>Voice Design</b> (sintetis dari deskripsi), <b>bukan kloning</b> suara orang nyata.</li>
+  <li>Bobot AudioGen berlisensi CC-BY-NC → aset hanya untuk keperluan non-komersial/kuliah. Hak pakai output Figma AI &amp; ElevenLabs mengikuti ketentuan layanan masing-masing; dicantumkan di kredit game &amp; README.</li>
+  <li>Penggunaan AI diungkapkan di layar menu, README, dan video.</li>
+</ul>
+<h3>Pembagian kerja manusia vs AI</h3>
+<ul>
+  <li>AI: generasi aset, draf kode/dialog, eksekusi pipeline.</li>
+  <li>Manusia (kelompok): konsep &amp; GDD, keputusan desain, kurasi/pemilihan varian, playtest manual, narasi video, verifikasi lisensi.</li>
+</ul>
+</div>
+</div>
+<div class="note"><b>Catatan kejujuran.</b> Seluruh pipeline pada log ini dijalankan oleh Claude Code (Claude Opus 5.5) atas instruksi kelompok dalam satu sesi kerja tanggal 13 Desember 2026, termasuk penulisan prompt ke Figma AI dan ElevenLabs. Prompt gambar, audio, dan TTS di atas adalah teks yang benar-benar dikirim. Prompt "initial" narasi dijalankan sungguhan untuk perbandingan. Prompt "final" narasi dan kode adalah formulasi tertulis dari batasan yang dipakai saat menulis; kelompok akan menjalankannya ulang di depan kamera (Episode 2–3). Pemakaian kredit: 13 generasi Figma AI; ElevenLabs ±3.300 karakter TTS (termasuk satu kali generasi ulang yang tidak perlu), 3 SFX, 4 musik, 2 desain suara.</div>
+
+</body>
+</html>

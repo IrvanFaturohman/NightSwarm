@@ -1,0 +1,28 @@
+# Unity (project ada di folder NightSwarm/)
+NightSwarm/[Ll]ibrary/
+NightSwarm/[Tt]emp/
+NightSwarm/[Oo]bj/
+NightSwarm/[Ll]ogs/
+NightSwarm/[Uu]ser[Ss]ettings/
+NightSwarm/[Bb]uild/
+NightSwarm/[Bb]uilds/
+NightSwarm/*.csproj
+NightSwarm/*.sln
+NightSwarm/.vs/
+NightSwarm/.idea/
+NightSwarm/.vscode/
+NightSwarm/*.pidb
+NightSwarm/*.userprefs
+NightSwarm/Tools/preview/
+NightSwarm/Tools/__pycache__/
+
+# hasil build & render video (diunggah terpisah: GitHub Pages / Releases / YouTube)
+Builds/
+Video/footage/
+Video/render/
+Video/tmp/
+
+# rahasia
+.env
+**/elevenlabs/key
+.DS_Store
