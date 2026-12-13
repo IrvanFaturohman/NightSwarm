@@ -28,8 +28,6 @@ Urutan yang disarankan: link YouTube dan itch.io dibutuhkan oleh lembar pengumpu
 - [x] Jalankan `python3 Video/tools/make_submission.py`. Hasilnya `Upload/ethol/Pengumpulan_NightSwarm.pdf` dan `teks_pengumpulan.txt`
 - [x] Tambahkan link playlist ke README repo
 
-## 5. ethol (sebelum minggu ke-16, tidak menerima keterlambatan)
+## 5. ethol (sebelum minggu ke-16, tidak menerima keterlambatan; hanya bisa 1 file)
 - [ ] Tempel isi `Upload/ethol/teks_pengumpulan.txt` di kolom jawaban/komentar
-- [ ] Lampirkan `Upload/ethol/PromptLogBook_NightSwarm.pdf` (wajib)
-- [ ] Lampirkan `Upload/ethol/Pengumpulan_NightSwarm.pdf` (lembar ringkasan dan link)
-- [ ] Bila diminta file build: `Builds/NightSwarm_WebGL_itch.zip`, atau cukup link Release
+- [ ] Lampirkan **satu file**: `Upload/ethol/NightSwarm_Pengumpulan_Kelompok.pdf` (5 halaman: hal. 1 lembar link, hal. 2–5 AI Prompt Log Book; semua link bisa diklik)
