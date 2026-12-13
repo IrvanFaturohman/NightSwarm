@@ -372,7 +372,7 @@ slide("e4_roles", """<h1>AI vs peran manusia</h1>
 <li>Menghasilkan gambar, suara, musik</li><li>Menulis draf kode &amp; dialog</li><li>Menjalankan pipeline &amp; tes</li></ul></div>
 <div class="box" style="flex:1"><span class="tag t-gold">KAMI</span><ul class="b" style="margin-top:20px;font-size:34px">
 <li>Konsep, GDD, batasan</li><li>Memilih hasil terbaik (kurasi)</li><li>Mengenali saat AI salah</li><li>Playtest &amp; keputusan "cukup baik"</li></ul></div></div>
-<div class="cap" style="font-size:34px;margin-top:30px">AI mempercepat produksi — arah dan kualitas tetap ditentukan manusia</div>""", E4)
+""", E4)
 slide("e4_end", """<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px">
 <div style="font-family:P2P;font-size:56px;color:#f2c14e">Terima kasih!</div>
 <table style="font-size:36px;width:auto"><tr><td>Main di browser</td><td class="mono" style="color:#4CC9F0;font-size:34px">irvanfaturohman.github.io/NightSwarm</td></tr>
