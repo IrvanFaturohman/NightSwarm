@@ -1,6 +1,6 @@
 # Checklist Upload Tugas — Night Swarm
 
-**Status 13 Des 2026:** YouTube, itch.io, dan link sudah selesai. Tinggal langkah 5 (ethol).
+**Status 13 Des 2026:** YouTube, itch.io, dan link sudah selesai. Tinggal langkah 5 (ethol); langkah 3 opsional.
 
 Urutan yang disarankan: link YouTube dan itch.io dibutuhkan oleh lembar pengumpulan.
 
@@ -20,8 +20,8 @@ Urutan yang disarankan: link YouTube dan itch.io dibutuhkan oleh lembar pengumpu
 - [x] Buka halaman game, pastikan game berjalan di browser
 
 ## 3. GitHub (opsional, ±3 menit)
-- [x] Settings → General → Social preview → upload `Upload/github/social_preview_1280x640.png`
-- [x] About (ikon gerigi) → Website: `https://irvanfaturohman.github.io/NightSwarm/`, Topics: `unity`, `game`, `generative-ai`, `survivors-like`, `pixel-art`
+- [ ] Settings → General → Social preview → upload `Upload/github/social_preview_1280x640.png`
+- [ ] About (ikon gerigi) → Website: `https://irvanfaturohman.github.io/NightSwarm/`, Topics: `unity`, `game`, `generative-ai`, `survivors-like`, `pixel-art`
 
 ## 4. Isi link → generate lembar pengumpulan
 - [x] Isi `Upload/links.json` (playlist, ep1–ep4, itch), atau kirim link-nya ke Claude
