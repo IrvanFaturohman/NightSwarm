@@ -36,14 +36,14 @@ def C(t, dur=None, run="run1", overlay=None):
 # Rencana shot per segmen. Shot tanpa 'dur' membagi rata sisa durasi segmen.
 # 'tail' = detik ekstra setelah narasi selesai (footage/audio game terdengar penuh).
 PLAN = {
-    "e1_01": dict(shots=[C(448, overlay="e1_title")], lead=12),
+    "e1_01": dict(shots=[C(448, overlay="e1_title")], lead=18),
     "e1_02": dict(shots=[S("e1_team")]),
     "e1_03": dict(shots=[S("e1_concept"), C(20, 7), C(100, 7), C(440, 8)]),
     "e1_04": dict(shots=[S("e1_gdd")]),
     "e1_05": dict(shots=[S("e1_four")]),
     "e1_06": dict(shots=[S("e1_pipeline")]),
     "e1_07": dict(shots=[S("e1_principles")]),
-    "e1_08": dict(shots=[C(186), S("e1_next")], tail=26),
+    "e1_08": dict(shots=[C(186), S("e1_next")], tail=40),
 
     "e2_01": dict(shots=[C(300, 6, overlay="e2_title"), S("e2_sprites")]),
     "e2_02": dict(shots=[S("e2_initial")]),
@@ -63,11 +63,11 @@ PLAN = {
     "e3_01": dict(shots=[C(250, overlay="e3_title")]),
     "e3_02": dict(shots=[S("e3_prompt")]),
     "e3_03": dict(shots=[S("e3_arch")]),
-    "e3_04": dict(shots=[S("e3_grid"), C(398, 14)]),
+    "e3_04": dict(shots=[S("e3_grid"), C(396, 20)]),
     "e3_05": dict(shots=[S("e3_shader")]),
     "e3_06": dict(shots=[S("e3_review")]),
     "e3_07": dict(shots=[S("e3_narasi")]),
-    "e3_08": dict(shots=[C(22)], tail=42),
+    "e3_08": dict(shots=[C(22)], tail=50),
     "e3_09": dict(shots=[S("e3_importer")]),
     "e3_10": dict(shots=[S("e3_smoke"), C(326, 22)], tail=14),
     "e3_11": dict(shots=[S("e3_web"), S("e3_next")]),
@@ -196,9 +196,18 @@ def build(ep, placeholder=False):
 
         # ---- subtitle: waktu sebanding jumlah karakter dalam rentang VO
         chunks = sub_chunks(s["text"]); tot = sum(len(c) for c in chunks)
+        bounds = None
+        aj = VO / f"{sid}.json"
+        if not placeholder and aj.exists():   # timing asli dari alignment per karakter (eleven_v4 with-timestamps)
+            sys.path.insert(0, str(Path(__file__).parent)); from narrate import speakable
+            al = json.loads(aj.read_text())["alignment"]; st = al["character_start_times_seconds"]
+            idx, bounds = 0, [0.0]
+            for c in chunks[:-1]:
+                idx = min(len(st) - 1, idx + len(speakable(c)) + 1); bounds.append(st[idx])
+            bounds.append(vo_d)
         overlays, tt = [], vo_start
         for j, c in enumerate(chunks):
-            dd = vo_d * len(c) / tot
+            dd = (bounds[j + 1] - bounds[j]) if bounds else vo_d * len(c) / tot
             png = out_dir / f"{sid}_sub{j}.png"; sub_png(c, png)
             overlays.append((png, tt, tt + dd)); srt.append((t_ep + tt, t_ep + tt + dd, c)); tt += dd
         inputs = ["-i", str(joined)]

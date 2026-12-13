@@ -16,9 +16,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "Video" / "script"
 VO = ROOT / "Video" / "tmp" / "vo"
-VOICE = "X8n8hOy3e8VLQnHTUcc5"  # Bram — Warm, Expressive and Welcoming (Indonesia)
-MODEL = "eleven_multilingual_v2"
-SETTINGS = {"stability": 0.5, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True, "speed": 1.0}
+VOICE = "TIXYCOMzK2Vw9OZovSLs"  # Janu — narator channel YouTube Irvan (library ElevenLabs)
+MODEL = "eleven_v4"
+SETTINGS = None  # None = pengaturan default suara itu sendiri (GET /v1/voices/{id}/settings)
 
 # Pelafalan: istilah Inggris/teknis ditulis ulang agar dibaca natural oleh suara Indonesia.
 PRON = {
@@ -55,15 +55,24 @@ def key():
     return (Path.home() / ".config/elevenlabs/key").read_text().strip()
 
 
-def tts(text, out, prev=None, nxt=None):
-    body = {"text": text, "model_id": MODEL, "voice_settings": SETTINGS}
-    if prev: body["previous_text"] = prev
-    if nxt: body["next_text"] = nxt
-    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128",
+def voice_settings():
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/voices/{VOICE}/settings", headers={"xi-api-key": key()})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read())
+
+
+def tts(text, out, settings):
+    """Satu paragraf utuh per request; simpan juga alignment per karakter untuk timing subtitle."""
+    import base64
+    body = {"text": text, "model_id": MODEL, "voice_settings": settings}
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_128",
                                  data=json.dumps(body).encode(), method="POST",
-                                 headers={"xi-api-key": key(), "Content-Type": "application/json", "Accept": "audio/mpeg"})
+                                 headers={"xi-api-key": key(), "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as r:
-        out.write_bytes(r.read())
+        d = json.loads(r.read())
+    out.write_bytes(base64.b64decode(d["audio_base64"]))
+    al = d.get("alignment") or d.get("normalized_alignment")
+    out.with_suffix(".json").write_text(json.dumps({"text": text, "alignment": al}, ensure_ascii=False), encoding="utf-8")
 
 
 def main():
@@ -81,13 +90,11 @@ def main():
         print(per, "total", sum(per.values()))
         return
     todo = [s for s in segs if (a.sample is None or s["id"] == a.sample)]
-    for i, s in enumerate(segs):
-        if s not in todo: continue
+    settings = SETTINGS or voice_settings()
+    for s in todo:
         out = VO / f"{s['id']}.mp3"
         if out.exists() and s["id"] not in a.force: continue
-        prev = speakable(segs[i - 1]["text"])[-300:] if i and segs[i - 1]["ep"] == s["ep"] else None
-        nxt = speakable(segs[i + 1]["text"])[:300] if i + 1 < len(segs) and segs[i + 1]["ep"] == s["ep"] else None
-        tts(speakable(s["text"]), out, prev, nxt)
+        tts(speakable(s["text"]), out, settings)
         print("ok", s["id"], len(s["text"]), file=sys.stderr)
 
 

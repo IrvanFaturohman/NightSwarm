@@ -11,19 +11,19 @@ Subtitle sudah ter-burn di video; file .srt membuat teksnya bisa dicari dan dite
 
 ## Ep 1
 **Judul:** Night Swarm Ep 1 — Dari Ide ke Pipeline AI | Membuat Game dengan Generative AI
-**File:** `Video/render/NightSwarm_Ep1.mp4` (5:04)
+**File:** `Video/render/NightSwarm_Ep1.mp4` (5:10)
 
 ## Ep 2
 **Judul:** Night Swarm Ep 2 — Aset Visual & Audio dengan AI (Figma AI, ElevenLabs)
-**File:** `Video/render/NightSwarm_Ep2.mp4` (7:53)
+**File:** `Video/render/NightSwarm_Ep2.mp4` (7:39)
 
 ## Ep 3
 **Judul:** Night Swarm Ep 3 — Kode, Shader, Narasi & Integrasi Unity dengan AI
-**File:** `Video/render/NightSwarm_Ep3.mp4` (7:13)
+**File:** `Video/render/NightSwarm_Ep3.mp4` (7:05)
 
 ## Ep 4
 **Judul:** Night Swarm Ep 4 — Gameplay Final & Refleksi Penggunaan AI
-**File:** `Video/render/NightSwarm_Ep4.mp4` (5:56)
+**File:** `Video/render/NightSwarm_Ep4.mp4` (5:46)
 
 ---
 
@@ -42,7 +42,7 @@ Tools AI:
 • Audio: ElevenLabs (Voice Design, Text-to-Speech, Sound Effects, Music, Speech-to-Text), AudioGen & AudioLDM 2
 • Engine: Unity 6 (URP 2D)
 
-Pengungkapan: narasi video ini dibacakan suara AI (ElevenLabs, suara "Bram") dari naskah yang ditulis kelompok. Suara tokoh di dalam game dibuat dengan ElevenLabs Voice Design, bukan kloning suara orang nyata.
+Pengungkapan: narasi video ini dibacakan suara AI (ElevenLabs, suara "Janu", model eleven_v4) dari naskah yang ditulis kelompok. Suara tokoh di dalam game dibuat dengan ElevenLabs Voice Design, bukan kloning suara orang nyata.
 
 Kelompok Night Swarm — Mata Kuliah Kecerdasan Buatan Generatif untuk Game:
 Irvan Faturohman (5224600093)
