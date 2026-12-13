@@ -1,0 +1,11 @@
+Pengumpulan Project Video Tutorial Series — Kelompok Night Swarm
+Irvan Faturohman (5224600093), Yoas Nevil Sandy Samudra (5224600094), Daffa Al Qomaro (5224600107)
+
+Game: Night Swarm: Malam Pertama (survivors-like 2D, Unity 6). GenAI 4/4 bagian: Visual (Figma AI), Narasi & Kode/Shader (Claude Code), Audio (ElevenLabs + AudioGen).
+
+1. YouTube playlist (4 episode, 25:40): [ISI LINK PLAYLIST]
+2. GitHub (full source): https://github.com/IrvanFaturohman/NightSwarm
+   Main di browser: https://irvanfaturohman.github.io/NightSwarm/
+   itch.io: [ISI LINK ITCH.IO]
+   Build .zip: https://github.com/IrvanFaturohman/NightSwarm/releases/tag/v1.0
+3. AI Prompt Log Book: terlampir (PromptLogBook_NightSwarm.pdf)

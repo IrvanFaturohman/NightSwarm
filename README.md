@@ -9,6 +9,9 @@ bantuan Generative AI, lalu dikurasi dan diintegrasikan di Unity 6.
 **Main di browser:** https://irvanfaturohman.github.io/NightSwarm/ ·
 **Playlist YouTube:** _(diisi setelah video diunggah)_
 
+| ![Kemah](Upload/itch/screenshots/01_kemah_dialog.png) | ![Kawanan](Upload/itch/screenshots/02_kawanan_kelelawar.png) | ![Bos](Upload/itch/screenshots/04_lompatan_bos.png) |
+|---|---|---|
+
 | Anggota | NRP |
 |---|---|
 | Irvan Faturohman | 5224600093 |
