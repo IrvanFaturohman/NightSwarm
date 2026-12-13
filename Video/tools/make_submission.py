@@ -73,6 +73,14 @@ out_html.write_text(doc, encoding="utf-8")
 subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                 f"--print-to-pdf={UP / 'ethol' / 'Pengumpulan_NightSwarm.pdf'}", out_html.as_uri()], capture_output=True)
 
+# versi 1 halaman + Log Book -> satu PDF untuk ethol (hanya menerima 1 file)
+one = UP / "ethol" / "_pengumpulan_1hal.html"
+one.write_text(doc.replace("<style>", "<style>\nhtml{zoom:0.8}", 1), encoding="utf-8")
+one_pdf = UP / "ethol" / "_pengumpulan_1hal.pdf"
+subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={one_pdf}", one.as_uri()], capture_output=True)
+subprocess.run(["pdfunite", str(one_pdf), str(ROOT / "Docs" / "PromptLogBook_NightSwarm.pdf"), str(UP / "ethol" / "NightSwarm_Pengumpulan_Kelompok.pdf")], check=True)
+one.unlink(); one_pdf.unlink()
+
 txt = f"""Pengumpulan Project Video Tutorial Series — Kelompok Night Swarm
 Irvan Faturohman (5224600093), Yoas Nevil Sandy Samudra (5224600094), Daffa Al Qomaro (5224600107)
 
