@@ -13,7 +13,7 @@ Buka https://itch.io/game/new lalu isi seperti di bawah.
 | Release status | Prototype |
 | Pricing | No payments |
 | Uploads | **Hanya** `Builds/NightSwarm_WebGL_itch.zip`: centang **This file will be played in the browser** (jangan unggah build lain) |
-| Embed options | Viewport **1280 × 720** · centang **Mobile friendly**: tidak · centang **Fullscreen button** · centang **Automatically start on page load**: tidak · SharedArrayBuffer: tidak perlu |
+| Embed options | Embed in page, ukuran viewport **1280 × 720** · **Fullscreen button**: dicentang · **Mobile friendly**: tidak · **Automatically start on page load**: tidak · **SharedArrayBuffer support**: tidak perlu |
 | Genre | Action |
 | Tags | `survivors-like`, `roguelite`, `pixel-art`, `top-down`, `2d`, `unity`, `ai-generated`, `indonesia`, `bullet-heaven`, `short` |
 | AI generation disclosure | **Yes**: centang Graphics, Sound, Text, Code (itch.io meminta pengungkapan ini) |
